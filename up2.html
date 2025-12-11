@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة التحكم - الشكاوى والاقتراحات</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #8e44ad;
+            --secondary-color: #f39c12;
+            --accent-color: #f8f1f1;
+            --dark-color: #6c3483;
+            --light-color: #fef9e7;
+            --text-color: #333;
+            --white: #fff;
+            --button-hover: #e67e22;
+            --complaint-color: #e74c3c;
+            --suggestion-color: #2ecc71;
+            --header-height: 70px;
+            --border-radius: 12px;
+            --box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Tajawal', Arial, sans-serif;
+        }
+        
+        body {
+            background-color: var(--light-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--dark-color));
+            color: var(--white);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 15px;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+        
+        .logo span {
+            color: var(--secondary-color);
+        }
+        
+        .back-btn {
+            color: var(--white);
+            font-size: 1.5rem;
+            text-decoration: none;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateX(-5px);
+            color: var(--secondary-color);
+        }
+        
+        .page-header {
+            text-align: center;
+            padding: 3rem 0;
+            margin-bottom: 2rem;
+            background-color: var(--white);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+        
+        .page-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--dark-color);
+            position: relative;
+            display: inline-block;
+        }
+        
+        .page-header h1::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            right: 50%;
+            transform: translateX(50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+        }
+        
+        .page-header p {
+            font-size: 1.2rem;
+            color: #666;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .admin-icon {
+            background: linear-gradient(135deg, var(--primary-color), var(--dark-color));
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            color: white;
+            font-size: 2.2rem;
+            box-shadow: 0 5px 15px rgba(142, 68, 173, 0.4);
+            transition: var(--transition);
+        }
+        
+        .admin-icon:hover {
+            transform: scale(1.05);
+        }
+        
+        .login-container {
+            max-width: 400px;
+            margin: 30px auto;
+            background-color: var(--white);
+            padding: 30px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            display: none;
+        }
+        
+        .login-container.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .login-title {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: var(--dark-color);
+            text-align: center;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--accent-color);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #555;
+        }
+        
+        .form-input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #eee;
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            transition: var(--transition);
+            background-color: #f9f9f9;
+        }
+        
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            background-color: var(--white);
+        }
+        
+        .login-btn {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 30px;
+            background: linear-gradient(135deg, var(--primary-color), var(--dark-color));
+            color: white;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .login-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+        }
+        
+        .error-message {
+            text-align: center;
+            padding: 10px;
+            background-color: #f8d7da;
+            color: #721c24;
+            border-radius: var(--border-radius);
+            margin-top: 15px;
+            display: none;
+        }
+        
+        .dashboard {
+            display: none;
+        }
+        
+        .dashboard.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .type-tabs {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+        }
+        
+        .tab-btn {
+            padding: 12px 25px;
+            background: none;
+            border: none;
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: #777;
+            cursor: pointer;
+            position: relative;
+            transition: var(--transition);
+            border-radius: 30px;
+            margin: 0 10px;
+        }
+        
+        .tab-btn.active {
+            color: var(--white);
+            box-shadow: var(--box-shadow);
+        }
+        
+        .tab-btn.complaint.active {
+            background: linear-gradient(135deg, var(--complaint-color), #c0392b);
+        }
+        
+        .tab-btn.suggestion.active {
+            background: linear-gradient(135deg, var(--suggestion-color), #27ae60);
+        }
+        
+        .messages-list {
+            display: grid;
+            gap: 20px;
+        }
+        
+        .message-card {
+            background-color: var(--white);
+            border-radius: var(--border-radius);
+            padding: 25px;
+            box-shadow: var(--box-shadow);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            border-right: 4px solid;
+        }
+        
+        .message-card.complaint {
+            border-right-color: var(--complaint-color);
+        }
+        
+        .message-card.suggestion {
+            border-right-color: var(--suggestion-color);
+        }
+        
+        .message-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+        
+        .message-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .message-name {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: var(--dark-color);
+        }
+        
+        .message-date {
+            color: #777;
+            font-size: 0.9rem;
+        }
+        
+        .message-text {
+            color: #555;
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+        
+        .message-type {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            color: white;
+            font-size: 0.9rem;
+            font-weight: bold;
+        }
+        
+        .message-type.complaint {
+            background-color: var(--complaint-color);
+        }
+        
+        .message-type.suggestion {
+            background-color: var(--suggestion-color);
+        }
+        
+        .delete-btn {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background-color: #f8d7da;
+            color: #721c24;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .delete-btn:hover {
+            background-color: #f5c6cb;
+            transform: scale(1.1);
+        }
+        
+        .empty-message {
+            text-align: center;
+            padding: 40px;
+            background-color: var(--white);
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            color: #777;
+        }
+        
+        .empty-message i {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            color: #ddd;
+        }
+        
+        .logout-btn {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            padding: 10px 20px;
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            color: white;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: bold;
+            transition: var(--transition);
+            box-shadow: 0 4px 10px rgba(231, 76, 60, 0.3);
+            z-index: 100;
+        }
+        
+        .logout-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(231, 76, 60, 0.4);
+        }
+        
+        @media (max-width: 768px) {
+            .message-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+            
+            .type-tabs {
+                flex-wrap: wrap;
+            }
+            
+            .tab-btn {
+                margin-bottom: 10px;
+            }
+            
+            .logout-btn {
+                position: static;
+                display: block;
+                width: 200px;
+                margin: 30px auto;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .page-header h1 {
+                font-size: 2rem;
+            }
+            
+            .page-header p {
+                font-size: 1rem;
+            }
+            
+            .admin-icon {
+                width: 60px;
+                height: 60px;
+                font-size: 1.8rem;
+            }
+            
+            .login-container {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <span>سمادون</span> بلدنا
+            </div>
+            <a href="up.html" class="back-btn">
+                <i class="fas fa-arrow-left"></i>
+            </a>
+        </div>
+    </header>
+
+    <div class="container">
+        <section class="page-header">
+            <div class="admin-icon">
+                <i class="fas fa-user-shield"></i>
+            </div>
+            <h1>لوحة التحكم - الشكاوى والاقتراحات</h1>
+            <p>هذه الصفحة خاصة بالمسؤولين فقط لعرض الشكاوى والاقتراحات المقدمة</p>
+        </section>
+        
+        <!-- نافذة تسجيل الدخول -->
+        <div class="login-container active" id="login-container">
+            <h2 class="login-title">تسجيل الدخول</h2>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label class="form-label" for="password">كلمة المرور</label>
+                    <input type="password" class="form-input" id="password" placeholder="أدخل كلمة المرور" required>
+                </div>
+                <button type="submit" class="login-btn">
+                    <i class="fas fa-sign-in-alt"></i> دخول
+                </button>
+            </form>
+            <div class="error-message" id="login-error">
+                <i class="fas fa-exclamation-circle"></i> كلمة المرور غير صحيحة!
+            </div>
+        </div>
+        
+        <!-- لوحة التحكم -->
+        <div class="dashboard" id="dashboard">
+            <div class="type-tabs">
+                <button class="tab-btn complaint active" onclick="showMessages('complaint')">
+                    <i class="fas fa-exclamation-triangle"></i> الشكاوى
+                </button>
+                <button class="tab-btn suggestion" onclick="showMessages('suggestion')">
+                    <i class="fas fa-lightbulb"></i> الاقتراحات
+                </button>
+            </div>
+            
+            <!-- قائمة الشكاوى -->
+            <div class="messages-list" id="complaint-list">
+                <!-- سيتم ملؤها بالجافاسكريبت -->
+            </div>
+            
+            <!-- قائمة الاقتراحات -->
+            <div class="messages-list" id="suggestion-list" style="display: none;">
+                <!-- سيتم ملؤها بالجافاسكريبت -->
+            </div>
+            
+            <a href="up.html" class="logout-btn">
+                <i class="fas fa-sign-out-alt"></i> العودة للصفحة الرئيسية
+            </a>
+        </div>
+    </div>
+
+    <script>
+        // كلمة المرور الصحيحة
+        const CORRECT_PASSWORD = "2010";
+        
+        // التحقق من تسجيل الدخول
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const password = document.getElementById('password').value;
+            
+            if (password === CORRECT_PASSWORD) {
+                // إخفاء نافذة تسجيل الدخول
+                document.getElementById('login-container').classList.remove('active');
+                
+                // إظهار لوحة التحكم
+                document.getElementById('dashboard').classList.add('active');
+                
+                // تحميل الرسائل
+                loadMessages();
+            } else {
+                // عرض رسالة الخطأ
+                document.getElementById('login-error').style.display = 'block';
+                document.getElementById('password').value = '';
+                document.getElementById('password').focus();
+            }
+        });
+        
+        // تحميل الرسائل
+        function loadMessages() {
+            loadComplaints();
+            loadSuggestions();
+        }
+        
+        // تحميل الشكاوى
+        function loadComplaints() {
+            const complaintsList = document.getElementById('complaint-list');
+            const complaints = JSON.parse(localStorage.getItem('complaints')) || [];
+            
+            if (complaints.length === 0) {
+                complaintsList.innerHTML = `
+                    <div class="empty-message">
+                        <i class="fas fa-inbox"></i>
+                        <h3>لا توجد شكاوى حالياً</h3>
+                        <p>لم يتم تقديم أي شكاوى حتى الآن</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            complaintsList.innerHTML = '';
+            complaints.reverse().forEach(complaint => {
+                const complaintCard = document.createElement('div');
+                complaintCard.className = 'message-card complaint';
+                complaintCard.innerHTML = `
+                    <button class="delete-btn" onclick="deleteMessage('complaints', ${complaint.id})">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                    <div class="message-header">
+                        <div class="message-name">${complaint.name}</div>
+                        <div class="message-date">${complaint.date}</div>
+                    </div>
+                    <div class="message-text">${complaint.text}</div>
+                    <div class="message-type complaint">شكوى</div>
+                `;
+                complaintsList.appendChild(complaintCard);
+            });
+        }
+        
+        // تحميل الاقتراحات
+        function loadSuggestions() {
+            const suggestionsList = document.getElementById('suggestion-list');
+            const suggestions = JSON.parse(localStorage.getItem('suggestions')) || [];
+            
+            if (suggestions.length === 0) {
+                suggestionsList.innerHTML = `
+                    <div class="empty-message">
+                        <i class="fas fa-inbox"></i>
+                        <h3>لا توجد اقتراحات حالياً</h3>
+                        <p>لم يتم تقديم أي اقتراحات حتى الآن</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            suggestionsList.innerHTML = '';
+            suggestions.reverse().forEach(suggestion => {
+                const suggestionCard = document.createElement('div');
+                suggestionCard.className = 'message-card suggestion';
+                suggestionCard.innerHTML = `
+                    <button class="delete-btn" onclick="deleteMessage('suggestions', ${suggestion.id})">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                    <div class="message-header">
+                        <div class="message-name">${suggestion.name}</div>
+                        <div class="message-date">${suggestion.date}</div>
+                    </div>
+                    <div class="message-text">${suggestion.text}</div>
+                    <div class="message-type suggestion">اقتراح</div>
+                `;
+                suggestionsList.appendChild(suggestionCard);
+            });
+        }
+        
+        // عرض الرسائل حسب النوع
+        function showMessages(type) {
+            // تحديث التبويبات
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            // إظهار القائمة المطلوبة
+            document.getElementById('complaint-list').style.display = 'none';
+            document.getElementById('suggestion-list').style.display = 'none';
+            document.getElementById(type + '-list').style.display = 'grid';
+        }
+        
+        // حذف رسالة
+        function deleteMessage(type, id) {
+            if (confirm('هل أنت متأكد من حذف هذه الرسالة؟')) {
+                let messages = JSON.parse(localStorage.getItem(type));
+                messages = messages.filter(msg => msg.id !== id);
+                localStorage.setItem(type, JSON.stringify(messages));
+                
+                // إعادة تحميل الرسائل
+                if (type === 'complaints') {
+                    loadComplaints();
+                } else {
+                    loadSuggestions();
+                }
+            }
+        }
+        
+        // إظهار الشكاوى افتراضياً
+        window.onload = function() {
+            if (localStorage.getItem('loggedIn') === 'true') {
+                document.getElementById('login-container').classList.remove('active');
+                document.getElementById('dashboard').classList.add('active');
+                loadMessages();
+            }
+        };
+    </script>
+</body>
+</html>

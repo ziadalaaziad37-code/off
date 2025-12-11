@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الشكاوى والاقتراحات - سمادون بلدنا</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #8e44ad;
+            --secondary-color: #f39c12;
+            --accent-color: #f8f1f1;
+            --dark-color: #6c3483;
+            --light-color: #fef9e7;
+            --text-color: #333;
+            --white: #fff;
+            --button-hover: #e67e22;
+            --complaint-color: #e74c3c;
+            --suggestion-color: #2ecc71;
+            --header-height: 70px;
+            --border-radius: 12px;
+            --box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Tajawal', Arial, sans-serif;
+        }
+        
+        body {
+            background-color: var(--light-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--dark-color));
+            color: var(--white);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 15px;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+        
+        .logo span {
+            color: var(--secondary-color);
+        }
+        
+        .back-btn {
+            color: var(--white);
+            font-size: 1.5rem;
+            text-decoration: none;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateX(-5px);
+            color: var(--secondary-color);
+        }
+        
+        .page-header {
+            text-align: center;
+            padding: 3rem 0;
+            margin-bottom: 2rem;
+            background-color: var(--white);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+        
+        .page-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--dark-color);
+            position: relative;
+            display: inline-block;
+        }
+        
+        .page-header h1::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            right: 50%;
+            transform: translateX(50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+        }
+        
+        .page-header p {
+            font-size: 1.2rem;
+            color: #666;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .complaint-icon {
+            background: linear-gradient(135deg, var(--complaint-color), #c0392b);
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            color: white;
+            font-size: 2.2rem;
+            box-shadow: 0 5px 15px rgba(231, 76, 60, 0.4);
+            transition: var(--transition);
+        }
+        
+        .complaint-icon:hover {
+            transform: scale(1.05);
+        }
+        
+        .type-selection {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+        
+        .type-btn {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 30px;
+            color: white;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: var(--box-shadow);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .type-btn.complaint {
+            background: linear-gradient(135deg, var(--complaint-color), #c0392b);
+        }
+        
+        .type-btn.suggestion {
+            background: linear-gradient(135deg, var(--suggestion-color), #27ae60);
+        }
+        
+        .type-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+        
+        .type-btn.active {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+        
+        .form-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: var(--white);
+            padding: 30px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            display: none;
+        }
+        
+        .form-container.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .form-title {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: var(--dark-color);
+            text-align: center;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--accent-color);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #555;
+        }
+        
+        .form-input, .form-textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #eee;
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            transition: var(--transition);
+            background-color: #f9f9f9;
+        }
+        
+        .form-input:focus, .form-textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            background-color: var(--white);
+        }
+        
+        .form-textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+        
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 30px;
+            color: white;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .submit-btn.complaint {
+            background: linear-gradient(135deg, var(--complaint-color), #c0392b);
+        }
+        
+        .submit-btn.suggestion {
+            background: linear-gradient(135deg, var(--suggestion-color), #27ae60);
+        }
+        
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+        }
+        
+        .success-message {
+            text-align: center;
+            padding: 20px;
+            background-color: #d4edda;
+            color: #155724;
+            border-radius: var(--border-radius);
+            margin-top: 20px;
+            display: none;
+        }
+        
+        .admin-link {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+        
+        .admin-link a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: bold;
+            transition: var(--transition);
+        }
+        
+        .admin-link a:hover {
+            color: var(--dark-color);
+            text-decoration: underline;
+        }
+        
+        @media (max-width: 768px) {
+            .type-selection {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .type-btn {
+                width: 100%;
+                max-width: 300px;
+            }
+            
+            .form-container {
+                padding: 20px;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .page-header h1 {
+                font-size: 2rem;
+            }
+            
+            .page-header p {
+                font-size: 1rem;
+            }
+            
+            .complaint-icon {
+                width: 60px;
+                height: 60px;
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <span>سمادون</span> بلدنا
+            </div>
+            <a href="home.html" class="back-btn">
+                <i class="fas fa-arrow-left"></i>
+            </a>
+        </div>
+    </header>
+
+    <div class="container">
+        <section class="page-header">
+            <div class="complaint-icon">
+                <i class="fas fa-comments"></i>
+            </div>
+            <h1>الشكاوى والاقتراحات</h1>
+            <p>شاركنا بأفكارك لتحسين قرية سمادون، أو أبلغنا عن أي مشكلة تواجهها</p>
+        </section>
+        
+        <div class="type-selection">
+            <button class="type-btn complaint" onclick="showForm('complaint')">
+                <i class="fas fa-exclamation-triangle"></i> تقديم شكوى
+            </button>
+            <button class="type-btn suggestion" onclick="showForm('suggestion')">
+                <i class="fas fa-lightbulb"></i> تقديم اقتراح
+            </button>
+        </div>
+        
+        <!-- نموذج الشكوى -->
+        <div class="form-container" id="complaint-form">
+            <h2 class="form-title"><i class="fas fa-exclamation-triangle"></i> تقديم شكوى</h2>
+            <form id="complaintForm">
+                <div class="form-group">
+                    <label class="form-label" for="complaint-name">الاسم (اختياري)</label>
+                    <input type="text" class="form-input" id="complaint-name" placeholder="اكتب اسمك هنا">
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="complaint-text">تفاصيل الشكوى *</label>
+                    <textarea class="form-textarea" id="complaint-text" placeholder="اكتب تفاصيل الشكوى هنا..." required></textarea>
+                </div>
+                <button type="submit" class="submit-btn complaint">
+                    <i class="fas fa-paper-plane"></i> إرسال الشكوى
+                </button>
+            </form>
+            <div class="success-message" id="complaint-success">
+                <i class="fas fa-check-circle"></i> تم إرسال الشكوى بنجاح! شكراً لك على مشاركتك.
+            </div>
+        </div>
+        
+        <!-- نموذج الاقتراح -->
+        <div class="form-container" id="suggestion-form">
+            <h2 class="form-title"><i class="fas fa-lightbulb"></i> تقديم اقتراح</h2>
+            <form id="suggestionForm">
+                <div class="form-group">
+                    <label class="form-label" for="suggestion-name">الاسم (اختياري)</label>
+                    <input type="text" class="form-input" id="suggestion-name" placeholder="اكتب اسمك هنا">
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="suggestion-text">تفاصيل الاقتراح *</label>
+                    <textarea class="form-textarea" id="suggestion-text" placeholder="اكتب تفاصيل الاقتراح هنا..." required></textarea>
+                </div>
+                <button type="submit" class="submit-btn suggestion">
+                    <i class="fas fa-paper-plane"></i> إرسال الاقتراح
+                </button>
+            </form>
+            <div class="success-message" id="suggestion-success">
+                <i class="fas fa-check-circle"></i> تم إرسال الاقتراح بنجاح! شكراً لك على مشاركتك.
+            </div>
+        </div>
+        
+        <div class="admin-link">
+            <a href="up2.html">الدخول لوحة التحكم (للمسؤولين فقط)</a>
+        </div>
+    </div>
+
+    <script>
+        // تخزين محلي للشكاوى والاقتراحات
+        if (!localStorage.getItem('complaints')) {
+            localStorage.setItem('complaints', JSON.stringify([]));
+        }
+        
+        if (!localStorage.getItem('suggestions')) {
+            localStorage.setItem('suggestions', JSON.stringify([]));
+        }
+        
+        // عرض النموذج المطلوب
+        function showForm(type) {
+            // إخفاء جميع النماذج
+            document.getElementById('complaint-form').classList.remove('active');
+            document.getElementById('suggestion-form').classList.remove('active');
+            
+            // إظهار النموذج المطلوب
+            document.getElementById(type + '-form').classList.add('active');
+            
+            // تحديث الأزرار النشطة
+            document.querySelectorAll('.type-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+        }
+        
+        // إرسال الشكوى
+        document.getElementById('complaintForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('complaint-name').value.trim();
+            const text = document.getElementById('complaint-text').value.trim();
+            
+            if (!text) {
+                alert('يرجى كتابة تفاصيل الشكوى');
+                return;
+            }
+            
+            // الحصول على الشكاوى الحالية
+            const complaints = JSON.parse(localStorage.getItem('complaints'));
+            
+            // إضافة الشكوى الجديدة
+            const newComplaint = {
+                id: Date.now(),
+                name: name || 'مجهول',
+                text: text,
+                date: new Date().toLocaleString('ar-EG'),
+                type: 'شكوى'
+            };
+            
+            complaints.push(newComplaint);
+            localStorage.setItem('complaints', JSON.stringify(complaints));
+            
+            // إظهار رسالة النجاح
+            document.getElementById('complaint-success').style.display = 'block';
+            
+            // إعادة تعيين النموذج
+            this.reset();
+            
+            // إخفاء رسالة النجاح بعد 5 ثواني
+            setTimeout(() => {
+                document.getElementById('complaint-success').style.display = 'none';
+            }, 5000);
+        });
+        
+        // إرسال الاقتراح
+        document.getElementById('suggestionForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('suggestion-name').value.trim();
+            const text = document.getElementById('suggestion-text').value.trim();
+            
+            if (!text) {
+                alert('يرجى كتابة تفاصيل الاقتراح');
+                return;
+            }
+            
+            // الحصول على الاقتراحات الحالية
+            const suggestions = JSON.parse(localStorage.getItem('suggestions'));
+            
+            // إضافة الاقتراح الجديد
+            const newSuggestion = {
+                id: Date.now(),
+                name: name || 'مجهول',
+                text: text,
+                date: new Date().toLocaleString('ar-EG'),
+                type: 'اقتراح'
+            };
+            
+            suggestions.push(newSuggestion);
+            localStorage.setItem('suggestions', JSON.stringify(suggestions));
+            
+            // إظهار رسالة النجاح
+            document.getElementById('suggestion-success').style.display = 'block';
+            
+            // إعادة تعيين النموذج
+            this.reset();
+            
+            // إخفاء رسالة النجاح بعد 5 ثواني
+            setTimeout(() => {
+                document.getElementById('suggestion-success').style.display = 'none';
+            }, 5000);
+        });
+        
+        // عرض نموذج الشكوى افتراضياً
+        window.onload = function() {
+            showForm('complaint');
+        };
+    </script>
+</body>
+</html>
